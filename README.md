@@ -1,73 +1,210 @@
-# This repository is deprecated for at TF-2.0 rewrite visit:
-# https://github.com/oarriaga/paz
-------------------------------------------------
-# Face classification and detection.
-Real-time face detection and emotion/gender classification using fer2013/IMDB datasets with a keras CNN model and openCV.
-* IMDB gender classification test accuracy: 96%.
-* fer2013 emotion classification test accuracy: 66%.
+# AI Facial Emotion Recognition
 
-For more information please consult the [publication](https://github.com/oarriaga/face_classification/blob/master/report.pdf)
+This repository is a modernized rebuild of the original Face Classification project.
 
-# Emotion/gender examples:
+## Face Classification and Detection
 
-![alt tag](images/demo_results.png)
+Real-time face detection and emotion/gender classification using the FER2013 and IMDB datasets with a TensorFlow/Keras CNN model and OpenCV.
 
-Guided back-prop
-![alt tag](images/gradcam_results.png)
+This project was updated and restructured for TensorFlow 2.x compatibility, improved training pipeline, and easier reproducibility.
 
-Real-time demo:
-<div align='center'>
-  <img src='images/color_demo.gif' width='400px'>
+## Model Performance
+
+- IMDB gender classification test accuracy: ~96%
+- FER2013 emotion classification test accuracy: ~66%
+
+For more information please consult the publication.
+
+---
+
+## Emotion / Gender Examples
+
+### Guided Back-prop / GradCAM Visualization
+
+---
+
+## Real-time Demo
+
+<div align="center">
+<img src="images/color_demo.gif" width="400px">
 </div>
 
-[B-IT-BOTS](https://mas-group.inf.h-brs.de/?page_id=622) robotics team :)
-![alt tag](images/robocup_team.png)
+---
 
-## Instructions
+# Instructions
 
-### Run real-time emotion demo:
-> python3 video_emotion_color_demo.py
+## Run Real-time Emotion Demo
 
-### Run real-time guided back-prop demo:
-> python3 image_gradcam_demo.py
-
-### Make inference on single images:
-> python3 image_emotion_gender_demo.py <image_path>
-
-e.g.
-
-> python3 image_emotion_gender_demo.py ../images/test_image.jpg
-
-### Running with Docker
-
-With a few steps one can get its own face classification and detection running. Follow the commands below:
-
-* ```docker pull ekholabs/face-classifier```
-* ```docker run -d -p 8084:8084 --name=face-classifier ekholabs/face-classifier```
-* ```curl -v -F image=@[path_to_image]  http://localhost:8084/classifyImage > image.png```
-
-### To train previous/new models for emotion classification:
+cd src
+python video_emotion_color_demo.py
 
 
-* Download the fer2013.tar.gz file from [here](https://www.kaggle.com/c/challenges-in-representation-learning-facial-expression-recognition-challenge/data)
+## Run Real-time Guided Back-prop Demo
 
-* Move the downloaded file to the datasets directory inside this repository.
 
-* Untar the file:
-> tar -xzf fer2013.tar
+cd src
+python image_gradcam_demo.py
 
-* Run the train_emotion_classification.py file
-> python3 train_emotion_classifier.py
 
-### To train previous/new models for gender classification:
+## Make Inference on Single Images
 
-* Download the imdb_crop.tar file from [here](https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/) (It's the 7GB button with the tittle Download faces only).
 
-* Move the downloaded file to the datasets directory inside this repository.
+cd src
+python image_emotion_gender_demo.py <image_path>
 
-* Untar the file:
-> tar -xfv imdb_crop.tar
 
-* Run the train_gender_classification.py file
-> python3 train_gender_classifier.py
+Example:
 
+
+python image_emotion_gender_demo.py ../images/test_image.jpg
+
+
+---
+
+# Dataset Setup
+
+## Emotion Dataset (FER2013)
+
+Download the FER2013 dataset from Kaggle:
+
+https://www.kaggle.com/c/challenges-in-representation-learning-facial-expression-recognition-challenge/data
+
+Move the downloaded file to the `datasets` directory inside this repository.
+
+
+datasets/
+
+
+Extract the dataset:
+
+
+tar -xzf fer2013.tar
+
+
+---
+
+# Train Emotion Classification Model
+
+Run the training script:
+
+
+cd src
+python train_emotion_classifier.py
+
+
+The trained models will be saved in:
+
+
+trained_models/emotion_models/
+
+
+---
+
+# Gender Classification Dataset (IMDB)
+
+Download the IMDB dataset:
+
+https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/
+
+Download the **faces-only (7GB)** dataset.
+
+Move it into the datasets folder.
+
+
+datasets/
+
+
+Extract the dataset:
+
+
+tar -xfv imdb_crop.tar
+
+
+---
+
+# Train Gender Classification Model
+
+Run the training script:
+
+
+cd src
+python train_gender_classifier.py
+
+
+The trained models will be saved in:
+
+
+trained_models/gender_models/
+
+
+---
+
+# Project Structure
+
+
+ai-facial-emotion-recognition
+│
+├── datasets
+│
+├── images
+│
+├── src
+│ ├── models
+│ │ └── cnn.py
+│ │
+│ ├── utils
+│ │ ├── datasets.py
+│ │ ├── inference.py
+│ │ ├── preprocessor.py
+│ │ ├── grad_cam.py
+│ │ ├── data_augmentation.py
+│ │ └── visualizer.py
+│ │
+│ ├── video_emotion_color_demo.py
+│ ├── video_emotion_gender_demo.py
+│ ├── image_emotion_gender_demo.py
+│ ├── image_gradcam_demo.py
+│ ├── train_emotion_classifier.py
+│ └── train_gender_classifier.py
+│
+├── trained_models
+│
+├── report.pdf
+├── requirements.txt
+└── README.md
+
+
+---
+
+# Requirements
+
+Install required libraries:
+
+
+pip install -r requirements.txt
+
+
+Main libraries used:
+
+- TensorFlow / Keras
+- OpenCV
+- NumPy
+- Pandas
+- Matplotlib
+- SciPy
+- ImageIO
+- Pillow
+
+---
+
+# Emotion Classes
+
+The emotion classifier predicts the following classes:
+
+- Angry
+- Disgust
+- Fear
+- Happy
+- Sad
+- Surprise
+- Neutral
